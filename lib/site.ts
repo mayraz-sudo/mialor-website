@@ -125,6 +125,9 @@ export const PRODUCTS: Product[] = [
     description: "ברכת סדר הדלקת נרות שבת וזוג נרות ריחניים בצורת פרח, באריזת צלופן עם סרט סאטן ותגית מיתוג אישית. מתאים להפרשות חלה, חינות, שבת חתן, ימי הולדת – ולכל אירוע." },
   { id: "hamsa-candle-mizmor", name: "מארז נר ריחני חמסה ומזמור לתודה", categories: ["packages"], priceFrom: 19, unit: "ליחידה", minQty: 20, leadTime: EVENT_LEAD_TIME, customization: "מיתוג אישי עם שם האירוע או השמות שלכם. הנר קיים במבחר צבעים – כתבו בהערות איזה צבע תרצו.", images: ["/images/products/hamsa-candle-mizmor-v2-1.jpg", "/images/products/hamsa-candle-mizmor-v2-2.jpg"],
     description: "נר ריחני בצורת חמסה, במבחר צבעים, באריזת צלופן עם ברכת מזמור לתודה ומיתוג אישי. מתאים במיוחד לחינות." },
+  { id: "teddy-candle-mizmor", name: "מארז נר ריחני דובי ומזמור לתודה", categories: ["packages"], priceFrom: 22, unit: "ליחידה", minQty: 20, leadTime: EVENT_LEAD_TIME, customization: "מיתוג אישי עם שם התינוק/ת או שם האירוע. הדובי בוורוד או בתכלת – כתבו בהערות איזה צבע תרצו.", images: ["/images/products/teddy-candle-mizmor-1.jpg", "/images/products/teddy-candle-mizmor-2.jpg"],
+    description: "נר ריחני בצורת דובי עם לב, בוורוד או בתכלת, באריזת צלופן עם סרט סאטן, ברכת מזמור לתודה ותגית מיתוג אישית. מתנה מתוקה לאורחים בבריתה, בברית וביום הולדת."
+  },
   { id: "rachel-candle", name: "מארז נר סגולת רחל אמנו", categories: ["packages"], priceFrom: 40, unit: "ליחידה", minQty: 20, leadTime: EVENT_LEAD_TIME, customization: PACKAGE_CUSTOM, images: img("rachel-candle", 1),
     description: "מארז לאירועים בהזמנה בכמות: פמוט רחל אמנו מגבס, ברכה תואמת ואריזה יוקרתית, עם אפשרות למיתוג אישי. מתנה מרגשת לאורחות בהפרשת חלה ובאירועים. (לסט המלא עם 40 נרות וקופת צדקה – ראו \"סט סגולת רחל אמנו\".)" },
   // בקובץ סומן "הזמנות לאירועים" – הועבר למארזים כי זה מארז (לאישור)
@@ -427,6 +430,7 @@ export const PACKAGE_TAGS: Record<string, { kind: PackageKind; events: PackageEv
   "booklet-rachel-candles": { kind: "booklets", events: ["challah", "henna", "birthday"] },
   "hamsa-candle-mizmor": { kind: "candles", events: ["henna", "birthday", "challah"] },
   "rose-candles-shabbat": { kind: "candles", events: ALL_EVENTS },
+  "teddy-candle-mizmor": { kind: "candles", events: ["brit", "birthday"] },
   "shabbat-candles-blessing": { kind: "candles", events: ALL_EVENTS },
   "havdalah": { kind: "misc", events: ["shabbat-chatan", "brit", "birthday"] },
   "havdalah-full": { kind: "misc", events: ["shabbat-chatan", "brit", "birthday"] },
@@ -453,6 +457,7 @@ export const MENU_LABELS: Record<string, string> = {
   "square-glass-blessing": "פמוטים מרובעים מזכוכית",
   "rose-candles-shabbat": "נרות פרחים",
   "hamsa-candle-mizmor": "נר חמסה",
+  "teddy-candle-mizmor": "נר דובי",
   "shabbat-candles-blessing": "ברכה ונרות שבת",
   "havdalah": "מארז הבדלה",
   "havdalah-full": "סדר הבדלה שלם",
