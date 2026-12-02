@@ -8,6 +8,10 @@ const isExport = process.env.STATIC_EXPORT === "1";
 const base: NextConfig = {
   turbopack: { root: process.cwd() },
   env: { NEXT_PUBLIC_BUILD_DATE: new Date().toISOString() },
+  // לינקים למעקב (למשל mialorshop.com/go/mitchatnim-nati) – נספרים במערכת הניהול ומשם ממשיכים ליעד
+  async redirects() {
+    return [{ source: "/go/:slug", destination: "https://mialor-business-manager.vercel.app/go/:slug", permanent: false }];
+  },
 };
 
 const nextConfig: NextConfig = isExport
