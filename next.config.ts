@@ -14,6 +14,10 @@ const base: NextConfig = {
       { source: "/go/:slug", destination: "https://mialor-business-manager.vercel.app/go/:slug", permanent: false },
       // removed duplicate product → the same siddur in all colors
       { source: "/product/corduroy-siddur-event", destination: "/product/vd-siddur-corduroy", permanent: true },
+      { source: "/product/siddur-corduroy-event", destination: "/product/vd-siddur-corduroy", permanent: true },
+      { source: "/product/tehillim-event", destination: "/product/vd-tehillim-corduroy", permanent: true },
+      { source: "/product/sefer-dvarim-event", destination: "/product/vd-dvarim-corduroy", permanent: true },
+      { source: "/product/:id(siddur-kis-event|tehillim-stone-event|dvarim-stone-event)", destination: "/products", permanent: false },
     ];
   },
 };

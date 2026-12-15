@@ -183,18 +183,6 @@ export const PRODUCTS: Product[] = [
     description: "מארז שבת אלגנטי הכולל זוג פמוטים עגולים מגבס בעבודת יד וברכה מעוצבת להדלקת נרות שבת. המארז מגיע בשקית יוקרתית ומוקפדת, עם אפשרות למיתוג אישי בהתאמה לאירוע." },
   { id: "square-candlesticks-bag", name: "מארז פמוטים מרובעים מגבס שבת שלום וברכה בשקית יוקרתית", categories: ["packages"], priceFrom: 38, unit: "ליחידה", minQty: 15, leadTime: EVENT_LEAD_TIME, customization: PACKAGE_CUSTOM, images: img("square-candlesticks-bag", 1),
     description: "מארז שבת קלאסי ומוקפד הכולל זוג פמוטים מרובעים מגבס בעבודת יד וברכה מעוצבת להדלקת נרות שבת. מוגש בשקית יוקרתית עם אפשרות למיתוג והקדשה אישית." },
-  { id: "siddur-corduroy-event", name: "סידור מבד קורדרוי", categories: ["packages"], priceFrom: 45, unit: "ליחידה", minQty: 10, leadTime: EVENT_LEAD_TIME, customization: "בשלושה צבעים: כחול כהה, לבן וחום. כתבו בהערות איזה צבע תרצו. אפשר להוסיף הטבעה של שם האירוע – ₪250 לכל ההזמנה, בלי קשר לכמות.", images: ["/images/products/siddur-corduroy-navy.jpg", "/images/products/siddur-corduroy-white.jpg", "/images/products/siddur-corduroy-brown.jpg"],
-    description: "סידור בכריכת בד קורדרוי עם הטבעת ״סידור״, מתנה מכובדת לאורחים. ₪45 ליחידה, מחיר כמות מ־10 יחידות. הטבעה של שם האירוע – ₪250 לכל ההזמנה." },
-  { id: "siddur-kis-event", name: "סידור כיס ״כוונת הלב״", categories: ["packages"], priceFrom: 30, unit: "ליחידה", minQty: 10, leadTime: EVENT_LEAD_TIME, customization: "בשלושה גוונים: לבן עם זהב, לבן עם כסף, ולבן עם ורוד. כתבו בהערות איזה צבע תרצו. אפשר להוסיף הטבעה של שם האירוע – ₪250 לכל ההזמנה, בלי קשר לכמות.", images: ["/images/products/siddur-kis-pink.jpg", "/images/products/siddur-kis-gold.jpg", "/images/products/siddur-kis-silver.jpg"],
-    description: "סידור כיס ״כוונת הלב לבת ישראל״ בכריכה חלקה ומהודרת, קטן ונוח לתיק. ₪30 ליחידה, מחיר כמות מ־10 יחידות. הטבעה של שם האירוע – ₪250 לכל ההזמנה." },
-  { id: "tehillim-event", name: "תהילים מבד קורדרוי", categories: ["packages"], priceFrom: 40, unit: "ליחידה", minQty: 10, leadTime: EVENT_LEAD_TIME, customization: "בשלושה צבעים: כחול כהה, לבן וחום. כתבו בהערות איזה צבע תרצו. אפשר להוסיף הטבעה של שם האירוע – ₪250 לכל ההזמנה, בלי קשר לכמות.", images: ["/images/products/tehillim-corduroy-navy.jpg", "/images/products/tehillim-corduroy-white.jpg", "/images/products/tehillim-corduroy-brown.jpg"],
-    description: "ספר תהילים בכריכת בד קורדרוי מהודרת, מתנה מכובדת לאורחים. ₪40 ליחידה, מחיר כמות מ־10 יחידות. הטבעה של שם האירוע – ₪250 לכל ההזמנה." },
-  { id: "tehillim-stone-event", name: "תהילים בסגנון אבן ירושלמית", categories: ["packages"], priceFrom: 35, unit: "ליחידה", minQty: 10, leadTime: EVENT_LEAD_TIME, customization: "בשלושה צבעים: ורוד, לבן ובז׳. כתבו בהערות איזה צבע תרצו. אפשר להוסיף הטבעה של שם האירוע – ₪250 לכל ההזמנה, בלי קשר לכמות.", images: ["/images/products/tehillim-stone-beige.jpg", "/images/products/tehillim-stone-pink.jpg", "/images/products/tehillim-stone-white.jpg"],
-    description: "ספר תהילים בכריכה בעיצוב אבני הכותל, עם הטבעה מבריקה. ₪35 ליחידה, מחיר כמות מ־10 יחידות. הטבעה של שם האירוע – ₪250 לכל ההזמנה." },
-  { id: "sefer-dvarim-event", name: "ספר דברים מבד קורדרוי", categories: ["packages"], priceFrom: 40, unit: "ליחידה", minQty: 10, leadTime: EVENT_LEAD_TIME, customization: "במגוון צבעים. כתבו בהערות איזה צבע תרצו. אפשר להוסיף הטבעה של שם האירוע – ₪250 לכל ההזמנה, בלי קשר לכמות.", images: img("sefer-dvarim", 3),
-    description: "ספר דברים בכריכת בד קורדרוי מהודרת, מתנה מכובדת לאורחים. ₪40 ליחידה, מחיר כמות מ־10 יחידות. הטבעה של שם האירוע – ₪250 לכל ההזמנה." },
-  { id: "dvarim-stone-event", name: "ספר דברים בסגנון אבן ירושלמית", categories: ["packages"], priceFrom: 35, unit: "ליחידה", minQty: 10, leadTime: EVENT_LEAD_TIME, customization: "בשלושה צבעים: ורוד, לבן ובז׳. כתבו בהערות איזה צבע תרצו. אפשר להוסיף הטבעה של שם האירוע – ₪250 לכל ההזמנה, בלי קשר לכמות.", images: ["/images/products/dvarim-stone-white.jpg", "/images/products/dvarim-stone-pink.jpg", "/images/products/dvarim-stone-beige.jpg"],
-    description: "ספר דברים בכריכה בעיצוב אבני הכותל, עם הטבעה מבריקה. ₪35 ליחידה, מחיר כמות מ־10 יחידות. הטבעה של שם האירוע – ₪250 לכל ההזמנה." },
   { id: "vd-siddur-corduroy", name: "סידור ויברך דוד מבד קורדרוי", categories: ["packages"], priceFrom: 60, unit: "ליחידה", minQty: 10, leadTime: EVENT_LEAD_TIME, customization: "במגוון צבעים: דובדבן, שזיף, לבן, אבן בז׳, תכלת, שחור, מוקה, כתום. כתבו בהערות איזה צבע תרצו. אפשר להוסיף הטבעה של שם האירוע – ₪250 לכל ההזמנה, בלי קשר לכמות.", images: ["/images/products/vd-siddur-corduroy-1.jpg", "/images/products/vd-siddur-corduroy-2.jpg", "/images/products/vd-siddur-corduroy-3.jpg", "/images/products/vd-siddur-corduroy-4.jpg", "/images/products/vd-siddur-corduroy-5.jpg", "/images/products/vd-siddur-corduroy-6.jpg", "/images/products/vd-siddur-corduroy-7.jpg", "/images/products/vd-siddur-corduroy-8.jpg"],
     description: "סידור ויברך דוד בכריכת בד קורדרוי רכה ונעימה, במגוון צבעים. מתנה מכובדת ושימושית לאורחים. ₪60 ליחידה, מחיר כמות מ־10 יחידות. הטבעה של שם האירוע – ₪250 לכל ההזמנה." },
   { id: "vd-siddur-cashmere-box", name: "סידור ויברך דוד קשמיר בקופסה", categories: ["packages"], priceFrom: 75, unit: "ליחידה", minQty: 10, leadTime: EVENT_LEAD_TIME, customization: "במגוון צבעים: אבן שמנת, חום. כתבו בהערות איזה צבע תרצו. אפשר להוסיף הטבעה של שם האירוע – ₪250 לכל ההזמנה, בלי קשר לכמות.", images: ["/images/products/vd-siddur-cashmere-box-1.jpg", "/images/products/vd-siddur-cashmere-box-2.jpg"],
@@ -472,12 +460,6 @@ export const PACKAGE_TAGS: Record<string, { kind: PackageKind; events: PackageEv
   "havdalah-full": { kind: "misc", events: ["shabbat-chatan", "brit", "birthday"] },
   "havdalah-box": { kind: "misc", events: ["shabbat-chatan", "brit", "birthday"] },
   "eshet-chayil-scarf": { kind: "misc", events: ["challah", "henna", "shabbat-chatan", "birthday"] },
-  "siddur-corduroy-event": { kind: "books", events: ["shabbat-chatan", "brit", "challah", "birthday"] },
-  "siddur-kis-event": { kind: "books", events: ["challah", "henna", "birthday"] },
-  "tehillim-event": { kind: "books", events: ALL_EVENTS },
-  "tehillim-stone-event": { kind: "books", events: ALL_EVENTS },
-  "sefer-dvarim-event": { kind: "books", events: ["shabbat-chatan", "brit", "birthday"] },
-  "dvarim-stone-event": { kind: "books", events: ["shabbat-chatan", "brit", "birthday"] },
   "vd-siddur-corduroy": { kind: "books", events: ALL_EVENTS },
   "vd-siddur-cashmere-box": { kind: "books", events: ALL_EVENTS },
   "vd-siddur-bat-corduroy": { kind: "books", events: ["challah", "henna", "birthday"] },
@@ -531,12 +513,6 @@ export const MENU_LABELS: Record<string, string> = {
   "booklet-candles-eshet-chayil": "הדלקת נרות ואשת חיל",
   "booklet-mizmor-candles-challah": "הפרשת חלה",
   "booklet-rachel-candles": "רחל אמנו והדלקת נרות",
-  "siddur-corduroy-event": "סידור קורדרוי",
-  "siddur-kis-event": "סידור כיס כוונת הלב",
-  "tehillim-event": "תהילים קורדרוי",
-  "tehillim-stone-event": "תהילים אבן ירושלמית",
-  "sefer-dvarim-event": "ספר דברים קורדרוי",
-  "dvarim-stone-event": "ספר דברים אבן ירושלמית",
   "vd-siddur-corduroy": "סידור ויברך דוד קורדרוי",
   "vd-siddur-cashmere-box": "סידור קשמיר בקופסה",
   "vd-siddur-bat-corduroy": "סידור לבת ישראל קורדרוי",
@@ -582,11 +558,6 @@ export const isBulk = (p: Pick<Product, "minQty">) => p.minQty > 1;
 
 /** אותו מוצר בשני העולמות: מזהה המוצר לאירועים ← מזהה הפריט בחנות */
 export const SHOP_TWINS: Record<string, string> = {
-  "siddur-corduroy-event": "p-mwmn1ekmlts",
-  "tehillim-event": "p-mwmndjicin0",
-  "tehillim-stone-event": "p-mwmn30f2oeg",
-  "sefer-dvarim-event": "p-mwls55jrm7t",
-  "dvarim-stone-event": "sefer-dvarim-stone",
   "rachel-segula-set-event": "rachel-segula-set",
 };
 export const eventTwinOf = (shopId: string) => Object.keys(SHOP_TWINS).find((k) => SHOP_TWINS[k] === shopId);
@@ -608,7 +579,7 @@ export const PROMO = {
   /** נוסח קצר לטלפון */
   barShort: "5% על מארזים וברכונים (לא כולל סידורים)",
   /** מוצרים שלא נכללים במבצע */
-  excludeIds: ["sefer-dvarim-event", "tehillim-event"],
+  excludeIds: [] as string[],
   badge: "5% הנחה",
 };
 
