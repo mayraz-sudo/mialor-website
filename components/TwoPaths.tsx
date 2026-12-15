@@ -1,17 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PATHS } from "@/lib/site";
+import { SHOP } from "@/lib/shop";
 import { IconArrow } from "./Icons";
 
 /** שתי "דלתות" בראש דף הבית: מתנות לאירוע (בכמויות) או קנייה אישית (פריט בודד) */
 export default function TwoPaths() {
-  const paths = [PATHS.events, PATHS.shop];
+  const paths = SHOP.enabled ? [PATHS.events, PATHS.shop] : [PATHS.events];
   return (
     <section aria-labelledby="paths-title" className="bg-bg py-10 md:py-16">
       <div className="mx-auto max-w-[1080px] px-4 sm:px-5">
         <h2 id="paths-title" className="t-h2 text-center">מה מחפשים היום?</h2>
         <span aria-hidden className="rule mx-auto mt-4" />
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 md:mt-10 md:gap-6">
+        <ul className={`mt-8 grid gap-4 md:mt-10 md:gap-6 ${paths.length > 1 ? "sm:grid-cols-2" : "mx-auto max-w-[560px]"}`}>
           {paths.map((p) => (
             <li key={p.href}>
               <Link

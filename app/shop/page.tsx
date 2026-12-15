@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import BulkCta from "@/components/shop/BulkCta";
 import PageHeader from "@/components/PageHeader";
@@ -22,6 +23,7 @@ const FACTS = [
 ];
 
 export default async function ShopPage() {
+  if (!SHOP.enabled) redirect("/products");
   const items = await getVisibleItems();
   return (
     <>

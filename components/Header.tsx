@@ -257,6 +257,7 @@ export default function Header() {
                 )}
               </ul>
             </section>
+            {SHOP.enabled && (
             <section aria-labelledby="menu-shop" className="flex flex-col rounded-[2px] border border-ink bg-surface p-3">
               <p id="menu-shop" className="font-serif text-[1.15rem] leading-tight">קנייה אישית</p>
               <p className="text-[0.78rem] text-accent-strong">הזמנה בבודדים</p>
@@ -265,6 +266,7 @@ export default function Header() {
                 לחנות
               </Link>
             </section>
+            )}
           </div>
           <ul className="mt-3">
             {NAV.filter((i) => !i.group).map((item) => (

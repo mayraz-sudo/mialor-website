@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import ProductGallery from "@/components/ProductGallery";
 import BuyBox from "@/components/shop/BuyBox";
 import BulkCta from "@/components/shop/BulkCta";
@@ -29,6 +29,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 const money = (n: number) => `₪${n.toLocaleString("he-IL")}`;
 
 export default async function ShopItemPage({ params }: Params) {
+  if (!SHOP.enabled) redirect("/products");
   const item = await getItem((await params).id);
   if (!item) notFound();
   const images = item.images;

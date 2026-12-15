@@ -42,7 +42,7 @@ export default function OrderForm({ product }: { product: Product }) {
     e.preventDefault();
     const q = Number(quantity);
     if (!Number.isFinite(q) || q < minAllowed) {
-      setError(`ההזמנה לאירוע היא החל מ־${minAllowed} יחידות. לכמות קטנה יותר – אפשר לקנות בבודדים בחנות או לכתוב לנו בוואטסאפ`);
+      setError(`ההזמנה לאירוע היא החל מ־${minAllowed} יחידות. לכמות קטנה יותר – כתבו לנו בוואטסאפ`);
       return;
     }
     if (!name.trim()) {
@@ -152,7 +152,7 @@ export default function OrderForm({ product }: { product: Product }) {
               <span className="font-serif text-[1.3rem] font-medium">החל מ־{formatAmount(Math.round(qtyNum * unitPrice * 100) / 100)}</span>
             </p>
           ) : (
-            <p className="mt-0.5">ההזמנה לאירוע היא החל מ־{minAllowed} יחידות. לכמות קטנה יותר – אפשר לקנות בבודדים בחנות או לכתוב לנו.</p>
+            <p className="mt-0.5">ההזמנה לאירוע היא החל מ־{minAllowed} יחידות. לכמות קטנה יותר – כתבו לנו בוואטסאפ.</p>
           )}
           <p className="mt-1 text-[0.8rem] text-muted">
             {promo ? "כולל הנחת החודש. " : ""}לפני משלוח ותוספות (כמו הטבעה). המחיר הסופי יאושר איתך לפני ההזמנה.
