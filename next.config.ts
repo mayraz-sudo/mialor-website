@@ -10,7 +10,11 @@ const base: NextConfig = {
   env: { NEXT_PUBLIC_BUILD_DATE: new Date().toISOString() },
   // לינקים למעקב (למשל mialorshop.com/go/mitchatnim-nati) – נספרים במערכת הניהול ומשם ממשיכים ליעד
   async redirects() {
-    return [{ source: "/go/:slug", destination: "https://mialor-business-manager.vercel.app/go/:slug", permanent: false }];
+    return [
+      { source: "/go/:slug", destination: "https://mialor-business-manager.vercel.app/go/:slug", permanent: false },
+      // removed duplicate product → the same siddur in all colors
+      { source: "/product/corduroy-siddur-event", destination: "/product/vd-siddur-corduroy", permanent: true },
+    ];
   },
 };
 
