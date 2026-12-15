@@ -11,6 +11,9 @@
   --color-accent-strong: #7f6547; /* זהב מעושן כהה – טקסט קטן, ניגודיות תקינה */
   --color-border: #e4d9cb; /* קווי הפרדה */
   --color-muted: #6a5b4f; /* טקסט משני */
+  --color-deep: #2a1f19; /* אספרסו – אזורים כהים */
+  --color-gold: #c2a477; /* זהב שמפניה */
+  --color-blush: #f3e6dc; /* ורוד־אבקה עדין */
 }
 
 @theme inline {
@@ -23,6 +26,9 @@
   --color-accent-strong: var(--color-accent-strong);
   --color-line: var(--color-border);
   --color-muted: var(--color-muted);
+  --color-deep: var(--color-deep);
+  --color-gold: var(--color-gold);
+  --color-blush: var(--color-blush);
   --font-sans: var(--font-heebo), "Segoe UI", Arial, sans-serif;
   --font-serif: var(--font-display), "David Libre", "Times New Roman", serif;
 }
@@ -261,4 +267,78 @@ html.a11y-nomotion *::after {
   *::after {
     transition: none !important;
   }
+}
+
+/* ===== עיצוב 2026 ===== */
+.btn-wa {
+  background: #1f7a4d;
+  color: #fff;
+}
+.btn-wa:hover {
+  background: #186340;
+}
+.btn-gold {
+  background: var(--color-gold);
+  color: var(--color-deep);
+}
+.btn-gold:hover {
+  background: #d3b98f;
+}
+.btn {
+  border-radius: 999px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding-inline: 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  font-size: 0.92rem;
+  white-space: nowrap;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.chip:hover {
+  border-color: var(--color-accent);
+}
+.chip[aria-pressed="true"],
+.chip[aria-current="page"] {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-bg);
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--color-gold);
+}
+.ornament::before,
+.ornament::after {
+  content: "";
+  height: 1px;
+  width: 2.5rem;
+  background: currentColor;
+  opacity: 0.7;
+}
+.card-lift {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px -24px rgb(42 31 25 / 0.45);
+}
+.img-zoom img {
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.img-zoom:hover img {
+  transform: scale(1.04);
 }
