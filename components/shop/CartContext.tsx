@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { SHOP_ITEMS, lineKey, type CartLine, type ShopItem } from "@/lib/shop";
+import { SHOP } from "@/lib/shop";
 import CartDrawer from "./CartDrawer";
 
 const KEY = "mialor-cart";
@@ -106,7 +107,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   return (
     <Ctx.Provider value={value}>
       {children}
-      <CartDrawer />
+      {SHOP.enabled && <CartDrawer />}
     </Ctx.Provider>
   );
 }

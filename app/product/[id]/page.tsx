@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SHOP } from "@/lib/shop";
 import { notFound } from "next/navigation";
 import OrderForm from "@/components/OrderForm";
 import ProductCard from "@/components/ProductCard";
@@ -42,7 +43,7 @@ export default async function ProductPage({ params }: Params) {
   if (!product) notFound();
   const category = categoryBySlug(product.categories[0]);
   const related = relatedProducts(product);
-  const twin = SHOP_TWINS[product.id];
+  const twin = SHOP.enabled ? SHOP_TWINS[product.id] : undefined;
 
   const facts = [
     { label: product.minQty > 1 ? "מחיר כמות" : "כמות", value: product.minQty > 1 ? `החל מ־${product.minQty} יחידות` : "עיצוב אחד" },

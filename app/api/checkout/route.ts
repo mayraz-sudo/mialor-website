@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { randomBytes } from "node:crypto";
-import { cartTotals, isLaunchActive, optionsLabel, perLabel, type CartLine, type Delivery } from "@/lib/shop";
+import { SHOP, cartTotals, isLaunchActive, optionsLabel, perLabel, type CartLine, type Delivery } from "@/lib/shop";
 import { getCatalog } from "@/lib/catalog";
 import { createHandshake, iframeAction, tranzilaTerminal } from "@/lib/tranzila";
 import { saveOrder, type Order } from "@/lib/orders";
@@ -17,6 +17,7 @@ const clean = (v: unknown, max = 120) =>
   (typeof v === "string" ? v : "").replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
 
 export async function POST(req: Request) {
+  if (!SHOP.enabled) return Response.json({ error: "החנות סגורה – הזמנות בכמויות בלבד, בוואטסאפ" }, { status: 410 });
   let body: { lines?: CartLine[]; delivery?: Delivery; customer?: Record<string, unknown>; coupon?: string };
   try {
     body = await req.json();

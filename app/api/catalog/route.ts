@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getVisibleItems } from "@/lib/catalog";
-import { isLaunchActive, itemPrice, shopItemHref } from "@/lib/shop";
+import { SHOP, isLaunchActive, itemPrice, shopItemHref } from "@/lib/shop";
 
 /**
  * רשימת המוצרים הציבורית – לסל הקניות בדפדפן ולבוט המכירות במערכת הניהול.
@@ -9,7 +9,8 @@ import { isLaunchActive, itemPrice, shopItemHref } from "@/lib/shop";
 export const dynamic = "force-dynamic";
 export async function GET() {
   const launch = isLaunchActive();
-  const items = (await getVisibleItems()).map((i) => ({
+  // the shop is closed – the bot and the cart get no single items
+  const items = (SHOP.enabled ? await getVisibleItems() : []).map((i) => ({
     ...i,
     final_price: itemPrice(i, launch),
     url: `https://mialorshop.com${shopItemHref(i.id)}`,

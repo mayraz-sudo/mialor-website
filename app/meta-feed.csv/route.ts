@@ -20,7 +20,7 @@ const cell = (v: string) => {
 
 export async function GET() {
   const launch = isLaunchActive();
-  const rows = (await getVisibleItems())
+  const rows = (SHOP.enabled ? await getVisibleItems() : [])
     .filter((i) => !EXCLUDED.has(i.id))
     .map((i) => {
       const [main, ...extra] = i.images;
