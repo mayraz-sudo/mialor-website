@@ -3539,27 +3539,6 @@ export const KAVANAT = [
     "description": "זמירות שבת כריכה קשה ע\"מ 12*17, מבית כוונת הלב. צבעים: לבן-כסף."
   },
   {
-    "id": "kv-1707",
-    "name": "סידור דמוי עור דגם רשב\"י",
-    "group": "ברכונים דמוי עור",
-    "kind": "booklets",
-    "events": [
-      "challah",
-      "henna",
-      "shabbat-chatan",
-      "birthday",
-      "brit"
-    ],
-    "priceFrom": 50,
-    "unit": "ליחידה",
-    "minQty": 15,
-    "customization": "בצבע: קרם.",
-    "images": [
-      "/images/products/kv/kv-1707-1.jpg"
-    ],
-    "description": "סידור דמוי עור דגם רשב\"י, מבית כוונת הלב. צבעים: קרם."
-  },
-  {
     "id": "kv-4012",
     "name": "הדלקת נרות פיו 21*14",
     "group": "ברכונים דמוי עור",
