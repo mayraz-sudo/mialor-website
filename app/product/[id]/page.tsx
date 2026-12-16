@@ -5,7 +5,7 @@ import OrderBuilder from "@/components/OrderBuilder";
 import ProductGallery from "@/components/ProductGallery";
 import { ProductGrid } from "@/components/ui";
 import { DELIVERY, PRODUCTS, formatAmount, productById, smallQtyPrice } from "@/lib/site";
-import { catBySlug, catHref, catOf, isDesign, productsInCat, qtyRule } from "@/lib/taxonomy";
+import { catBySlug, catHref, catOf, containImage, isDesign, productsInCat, qtyRule } from "@/lib/taxonomy";
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -71,7 +71,7 @@ export default async function ProductPage({ params }: Params) {
           <div className="grid gap-7 md:grid-cols-2 md:gap-12 lg:gap-16">
             <div className="min-w-0 md:sticky md:top-24 md:self-start">
               <div className="overflow-hidden rounded-[24px]">
-                <ProductGallery product={product} />
+                <ProductGallery product={product} contain={containImage(product)} />
               </div>
             </div>
 

@@ -134,6 +134,17 @@ export function colorsOf(p: Product): string[] {
 }
 
 export const isBook = (p: Product) => catOf(p) === "books";
+/** הטבעת שם האירוע – רק בספרי ויברך דוד */
+export const canEngrave = (p: Product) => p.id.startsWith("vd-");
+/** תמונות קטלוג על רקע לבן – מוצגות במלואן */
+export const containImage = (p: Pick<Product, "id">) => p.id.startsWith("kv-");
+
+/** כותרת משנה בעמוד קטגוריה */
+export function groupOf(p: Product): string {
+  if (p.group) return p.group;
+  if (p.id.startsWith("vd-")) return "ויברך דוד";
+  return "MIALOR";
+}
 export const isDesign = (p: Product) => p.minQty <= 1;
 /** הטבעת שם האירוע על ספרים – לכל ההזמנה */
 export const ENGRAVING_PRICE = 250;

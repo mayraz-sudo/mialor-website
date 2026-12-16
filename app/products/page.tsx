@@ -53,7 +53,14 @@ export default function ProductsPage() {
                   </Link>
                 )}
               </div>
-              <ProductGrid products={g.items} />
+              <ProductGrid products={g.items.slice(0, 12)} />
+              {g.items.length > 12 && g.href && (
+                <div className="mt-6 text-center">
+                  <Link href={g.href} className="btn btn-secondary">
+                    לכל {g.title} ({g.items.length})
+                  </Link>
+                </div>
+              )}
             </section>
           ))}
           <OrderTerms />

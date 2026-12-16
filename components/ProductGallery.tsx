@@ -11,7 +11,7 @@ type Slide = { kind: "image"; src: string } | { kind: "video"; src: string; post
  * גלריית מוצר: בנייד החלקה הצידה, במחשב חיצים, ותמונות קטנות מתחת לבחירה מהירה.
  * מוצר בלי תמונות מציג Coming soon.
  */
-export default function ProductGallery({ product, square = false }: { product: Pick<Product, "name" | "images" | "video">; square?: boolean }) {
+export default function ProductGallery({ product, square = false, contain = false }: { product: Pick<Product, "name" | "images" | "video">; square?: boolean; contain?: boolean }) {
   const ratio = square ? "aspect-square" : "aspect-[4/5]";
   const slides: Slide[] = product.video
     ? [{ kind: "video", ...product.video }, ...product.images.filter((s) => s !== product.video!.poster).map((src) => ({ kind: "image" as const, src }))]
@@ -100,7 +100,7 @@ export default function ProductGallery({ product, square = false }: { product: P
                   fill
                   priority={i === 0}
                   sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover"
+                  className={contain ? "bg-white object-contain p-4" : "object-cover"}
                 />
               )}
             </div>

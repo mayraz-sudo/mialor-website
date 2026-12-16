@@ -21,8 +21,8 @@ export default async function EventPage({ params }: Params) {
   if (!ev) notFound();
   const products = productsForEvent(ev.slug);
   const groups = [
-    ...CATS.map((c) => ({ title: c.title, items: products.filter((p) => catOf(p) === c.slug) })),
-    { title: "עוד מארזים", items: products.filter((p) => catOf(p) === null) },
+    ...CATS.map((c) => ({ title: c.title, href: `/category/${c.slug}`, items: products.filter((p) => catOf(p) === c.slug) })),
+    { title: "עוד מארזים", href: "/products", items: products.filter((p) => catOf(p) === null) },
   ].filter((g) => g.items.length > 0);
 
   return (
@@ -47,7 +47,14 @@ export default async function EventPage({ params }: Params) {
                 {g.title}
                 <span className="font-sans text-[0.85rem] text-muted">{g.items.length}</span>
               </h2>
-              <ProductGrid products={g.items} />
+              <ProductGrid products={g.items.slice(0, 12)} />
+              {g.items.length > 12 && (
+                <div className="mt-6 text-center">
+                  <Link href={g.href} className="btn btn-secondary">
+                    לכל {g.title} ({g.items.length})
+                  </Link>
+                </div>
+              )}
             </section>
           ))}
           <OrderTerms />
