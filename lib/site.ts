@@ -230,8 +230,6 @@ export const PRODUCTS: Product[] = [
     description: "ברכון סדר הקידוש לשבת וחג, במגוון צבעים. ₪40 ליחידה, מחיר כמות מ־10 יחידות. הטבעה של שם האירוע – ₪250 לכל ההזמנה." },
   { id: "vd-haggadah", name: "הגדה של פסח", categories: ["packages"], priceFrom: 60, unit: "ליחידה", minQty: 10, leadTime: EVENT_LEAD_TIME, customization: "במגוון צבעים: דגם אופל (מהדורה מוגבלת), אבן בז', בורדו יין, כחול. כתבו בהערות איזה צבע תרצו. אפשר להוסיף הטבעה של שם האירוע – ₪250 לכל ההזמנה, בלי קשר לכמות.", images: ["/images/products/vd-haggadah-1.jpg", "/images/products/vd-haggadah-2.jpg", "/images/products/vd-haggadah-3.jpg", "/images/products/vd-haggadah-4.jpg"],
     description: "הגדה של פסח מעוצבת, במגוון כריכות. ₪60 ליחידה, מחיר כמות מ־10 יחידות. הטבעה של שם האירוע – ₪250 לכל ההזמנה." },
-  { id: "vd-machzor-set", name: "סט מחזורים", categories: ["packages"], priceFrom: 255, unit: "לסט", minQty: 10, leadTime: EVENT_LEAD_TIME, customization: "במגוון צבעים: כתום, אבן בז', צבעוני, כחול, חום. כתבו בהערות איזה צבע תרצו. אפשר להוסיף הטבעה של שם האירוע – ₪250 לכל ההזמנה, בלי קשר לכמות.", images: ["/images/products/vd-machzor-set-1.jpg", "/images/products/vd-machzor-set-2.jpg", "/images/products/vd-machzor-set-3.jpg", "/images/products/vd-machzor-set-4.jpg"],
-    description: "סט מחזורים לכל חגי השנה, בכריכה מעוצבת. כתום או צבעוני – ₪255 לסט; אבן בז׳ קורדרוי – ₪300; חום או כחול – ₪385. מחיר כמות מ־10 סטים." },
   ...KAVANAT.map((k) => ({
     id: k.id,
     name: k.name,
@@ -499,7 +497,6 @@ export const PACKAGE_TAGS: Record<string, { kind: PackageKind; events: PackageEv
   "vd-kiddush-leather": { kind: "books", events: ["shabbat-chatan", "brit", "birthday"] },
   "vd-kiddush-booklet": { kind: "books", events: ["shabbat-chatan", "brit", "birthday"] },
   "vd-haggadah": { kind: "books", events: ["shabbat-chatan", "brit", "birthday"] },
-  "vd-machzor-set": { kind: "books", events: ["shabbat-chatan", "brit", "birthday"] },
 };
 
 /** שמות קצרים לתפריט, לפי הסדר שבו יופיעו בכל סוג */
@@ -552,7 +549,6 @@ export const MENU_LABELS: Record<string, string> = {
   "vd-kiddush-leather": "ספר הקידוש דמוי עור",
   "vd-kiddush-booklet": "ברכון סדר הקידוש",
   "vd-haggadah": "הגדה של פסח",
-  "vd-machzor-set": "סט מחזורים",
 };
 
 /** תפריט המארזים: לכל סוג – המוצרים שלו (שם קצר וקישור לעמוד המוצר) */
