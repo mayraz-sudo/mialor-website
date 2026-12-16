@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { productHref, type Product } from "@/lib/site";
-import { catBySlug, catOf, isDesign } from "@/lib/taxonomy";
+import { catBySlug, catOf, containImage, isDesign } from "@/lib/taxonomy";
 
 /** כותרת אזור: תווית קטנה, כותרת וטקסט */
 export function SectionHead({ eyebrow, title, text, center = true }: { eyebrow?: string; title: string; text?: string; center?: boolean }) {
@@ -22,7 +22,7 @@ export function ProductTile({ product, sizes = "(min-width: 1024px) 25vw, 50vw",
     <Link href={productHref(product.id)} className="group card-lift img-zoom flex h-full flex-col overflow-hidden rounded-[22px] bg-surface ring-1 ring-line/70">
       <div className="relative aspect-[4/5] overflow-hidden bg-bg-alt">
         {img ? (
-          <Image src={img} alt={product.name} fill sizes={sizes} className="object-cover" priority={priority} />
+          <Image src={img} alt={product.name} fill sizes={sizes} className={containImage(product) ? "bg-white object-contain p-3" : "object-cover"} priority={priority} />
         ) : (
           <div className="grid h-full place-items-center font-serif text-muted">תמונה בקרוב</div>
         )}

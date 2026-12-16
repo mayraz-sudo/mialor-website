@@ -1,3 +1,4 @@
+import { KAVANAT } from "./kavanat-data";
 /**
  * כל התוכן של האתר במקום אחד.
  * placeholder: true = תמונה או טקסט זמני שיוחלף בחומרים המקוריים של MIALOR.
@@ -109,6 +110,8 @@ export type Product = {
   images: string[];
   /** סרטון קצר (אופציונלי) – מוצג במקום התמונה, בלי קול */
   video?: { src: string; poster: string };
+  /** כותרת משנה בעמוד הקטגוריה (למשל סדרה של ספק) */
+  group?: string;
 };
 
 /** זמן הכנה להזמנות כמות */
@@ -229,6 +232,19 @@ export const PRODUCTS: Product[] = [
     description: "הגדה של פסח מעוצבת, במגוון כריכות. ₪60 ליחידה, מחיר כמות מ־10 יחידות. הטבעה של שם האירוע – ₪250 לכל ההזמנה." },
   { id: "vd-machzor-set", name: "סט מחזורים", categories: ["packages"], priceFrom: 255, unit: "לסט", minQty: 10, leadTime: EVENT_LEAD_TIME, customization: "במגוון צבעים: כתום, אבן בז', צבעוני, כחול, חום. כתבו בהערות איזה צבע תרצו. אפשר להוסיף הטבעה של שם האירוע – ₪250 לכל ההזמנה, בלי קשר לכמות.", images: ["/images/products/vd-machzor-set-1.jpg", "/images/products/vd-machzor-set-2.jpg", "/images/products/vd-machzor-set-3.jpg", "/images/products/vd-machzor-set-4.jpg"],
     description: "סט מחזורים לכל חגי השנה, בכריכה מעוצבת. כתום או צבעוני – ₪255 לסט; אבן בז׳ קורדרוי – ₪300; חום או כחול – ₪385. מחיר כמות מ־10 סטים." },
+  ...KAVANAT.map((k) => ({
+    id: k.id,
+    name: k.name,
+    group: k.group,
+    categories: ["packages"] as CategorySlug[],
+    priceFrom: k.priceFrom,
+    unit: k.unit,
+    minQty: k.minQty,
+    leadTime: EVENT_LEAD_TIME,
+    customization: k.customization,
+    images: [...k.images],
+    description: k.description,
+  })),
 ];
 
 /** אילו מוצרים מוצגים בדף הבית ובאיזה סדר (6 מובילים). אפשר להחליף מזהים כאן. */
@@ -434,6 +450,7 @@ const ALL_EVENTS: PackageEvent[] = ["challah", "henna", "shabbat-chatan", "birth
 
 /** לכל מארז: סוג ואירועים מתאימים (מוצר בלי רשומה כאן – לא מופיע בסינון המשני) */
 export const PACKAGE_TAGS: Record<string, { kind: PackageKind; events: PackageEvent[] }> = {
+  ...Object.fromEntries(KAVANAT.map((k) => [k.id, { kind: k.kind as PackageKind, events: [...k.events] as PackageEvent[] }])),
   "rachel-segula-set-event": { kind: "misc", events: ["challah", "henna", "birthday"] },
   "rachel-candle": { kind: "gypsum", events: ["challah", "henna", "birthday"] },
   "round-candlesticks-blessing": { kind: "gypsum", events: ALL_EVENTS },

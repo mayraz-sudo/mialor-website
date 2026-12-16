@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import { EVENT_TYPES, SITE, formatAmount, type Product } from "@/lib/site";
-import { ENGRAVING_PRICE, colorsOf, isBook, isDesign, orderMin, unitPriceFor } from "@/lib/taxonomy";
+import { ENGRAVING_PRICE, canEngrave, colorsOf, isDesign, orderMin, unitPriceFor } from "@/lib/taxonomy";
 import { IconWhatsApp } from "./Icons";
 
 const field = "mt-1.5 block min-h-12 w-full rounded-2xl border border-line bg-surface px-4 text-[1rem] outline-none focus:border-accent";
@@ -12,7 +12,7 @@ const field = "mt-1.5 block min-h-12 w-full rounded-2xl border border-line bg-su
 export default function OrderBuilder({ product }: { product: Product }) {
   const colors = colorsOf(product);
   const design = isDesign(product);
-  const book = isBook(product);
+  const book = canEngrave(product);
   const min = orderMin(product);
 
   const [color, setColor] = useState(colors.length === 1 ? colors[0] : "");

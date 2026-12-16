@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { OrderTerms, PageHero, ProductGrid } from "@/components/ui";
-import { CATS, catBySlug, catHref, productsInCat } from "@/lib/taxonomy";
+import { CATS, catBySlug, catHref, groupOf, productsInCat } from "@/lib/taxonomy";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -20,6 +20,13 @@ export default async function CategoryPage({ params }: Params) {
   const cat = catBySlug((await params).slug);
   if (!cat) notFound();
   const products = productsInCat(cat.slug);
+  const groups: { title: string; items: typeof products }[] = [];
+  for (const p of products) {
+    const t = groupOf(p);
+    const g = groups.find((x) => x.title === t);
+    if (g) g.items.push(p);
+    else groups.push({ title: t, items: [p] });
+  }
   return (
     <>
       <PageHero eyebrow="לפי מוצר" title={cat.title} text={cat.blurb} image={cat.image} crumbs={[{ label: "בית", href: "/" }, { label: "כל המארזים", href: "/products" }]} />
@@ -37,7 +44,25 @@ export default async function CategoryPage({ params }: Params) {
       <section className="bg-bg py-8 md:py-12">
         <div className="mx-auto max-w-[1240px] px-4 sm:px-5">
           <p className="mb-5 text-[0.92rem] text-muted">{products.length} מוצרים</p>
-          <ProductGrid products={products} />
+          {groups.length > 1 && (
+            <ul className="no-scrollbar mb-8 flex gap-2 overflow-x-auto">
+              {groups.map((g, i) => (
+                <li key={g.title}>
+                  <a href={`#g${i}`} className="chip">
+                    {g.title} · {g.items.length}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="space-y-12">
+            {groups.map((g, i) => (
+              <section key={g.title} id={`g${i}`} aria-label={g.title} className="scroll-mt-36">
+                {groups.length > 1 && <h2 className="mb-5 font-serif text-[1.5rem] leading-tight md:text-[1.9rem]">{g.title}</h2>}
+                <ProductGrid products={g.items} />
+              </section>
+            ))}
+          </div>
           <div className="mt-12">
             <OrderTerms />
           </div>
